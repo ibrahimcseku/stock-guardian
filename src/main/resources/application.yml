@@ -1,0 +1,27 @@
+spring:
+  application:
+    name: stock-guardian
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/stockguardian}
+    username: ${DB_USERNAME:stockguardian_app}
+    password: ${DB_PASSWORD:change-this-local-password}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate.jdbc.time_zone: UTC
+  flyway:
+    enabled: true
+server:
+  port: 8080
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+app:
+  time-zone: ${APP_TIME_ZONE:Asia/Singapore}
